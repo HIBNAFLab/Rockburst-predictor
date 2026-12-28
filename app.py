@@ -51,8 +51,8 @@ def set_inputs(example):
     for key, value in zip(FIELDS, ["60", "0.45", "18", "4.2"] if example else [""]*4):
         st.session_state[key] = value
 
-st.caption("GEOMECHANICS   /   CATBOOST")
-st.title("Rockburst Predictor")
+# st.caption("GEOMECHANICS   /   CATBOOST")
+st.title("⛰️ Rockburst Predictor")
 st.write("Enter four rock properties to estimate the probability of each severity class.")
 with st.container(border=True):
     cols = st.columns(2)
