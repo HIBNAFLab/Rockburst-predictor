@@ -90,7 +90,7 @@ if run:
                 for name in LABELS.values():
                     st.progress(float(probs[name]), text=f"{name}  ·  {probs[name]:.2%}")
                 st.caption("Model probabilities are estimates. Use independent engineering assessment for safety decisions.")
-st.caption("Developed by IA Tijani, AI Lawal, S Kwon, & H Haroglu · Research use only")
+st.caption("Developed by IA Tijani, AI Lawal, S Kwon, & H Haroglu")
 
 st.divider()
 st.warning(
