@@ -6,12 +6,11 @@ st.set_page_config(page_title="Rockburst Predictor", page_icon="⛰️", layout=
 ROOT = Path(__file__).resolve().parent
 FIELDS = {
     "rh": ("Maximum tangential stress · σθ (MPa)", 2.60, 167.20),
-    "rh/rc": ("Stress-to-compressive strength ratio · σθ/σc", 0.10, 1.00),
-    "rc/rt": ("Compressive-to-tensile strength ratio · σc/σt", 4.48, 55.00),
+    "rh/rc": ("Stress to compressive strength ratio · σθ/σc", 0.10, 1.00),
+    "rc/rt": ("Compressive to tensile strength ratio · σc/σt", 4.48, 55.00),
     "WET": ("Strain energy storage index · WET", 0.85, 9.30),
 }
 LABELS = {1:"None", 2:"Moderate", 3:"Strong", 4:"Violent"}
-
 def load_model():
     import joblib
     import numpy as np
@@ -53,7 +52,8 @@ def set_inputs(example):
 
 # st.caption("GEOMECHANICS   /   CATBOOST")
 st.title("⛰️ Rockburst Predictor")
-st.write("Enter four rock properties to estimate the probability of each severity class.")
+st.write("Enter rock properties to estimate the probability of the severity class.")
+# st.write("Enter four rock properties to estimate the probability of each severity class.")
 with st.container(border=True):
     cols = st.columns(2)
     values = {}
@@ -91,7 +91,7 @@ if run:
                     st.progress(float(probs[name]), text=f"{name}  ·  {probs[name]:.2%}")
                 st.caption("Model probabilities are estimates. Use independent engineering assessment for safety decisions.")
 st.caption("Developed by IA Tijani, AI Lawal, S Kwon, & H Haroglu")
-st.divider()
+# st.divider()
 st.warning(
     "**Disclaimer:** This application is intended for research and "
     "educational purposes only. Predictions are subject to uncertainty "
